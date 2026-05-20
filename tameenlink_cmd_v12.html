@@ -1,0 +1,436 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,'Segoe UI',sans-serif);background:var(--color-background-tertiary);color:var(--color-text-primary)}
+.topbar{background:#181c2d;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:52px;border-bottom:3px solid #3c5cec}
+.t-logo{background:#3c5cec;color:#fff;font-size:11px;font-weight:500;padding:4px 12px;border-radius:6px;letter-spacing:.05em}
+.t-left{display:flex;align-items:center;gap:14px}
+.t-title{font-size:13px;font-weight:500;color:#fff}
+.t-sub{font-size:10px;color:rgba(255,255,255,.38);margin-top:1px}
+.t-right{display:flex;align-items:center;gap:10px}
+.t-sync{font-size:10px;color:rgba(255,255,255,.38);display:flex;align-items:center;gap:5px}
+.t-dot{width:6px;height:6px;border-radius:50%;background:#22c580;flex-shrink:0}
+.t-av{width:30px;height:30px;border-radius:50%;background:#3c5cec;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#fff}
+.page{padding:20px 24px}
+.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;margin-top:22px}
+.sec-hd:first-child{margin-top:0}
+.sec-num{width:20px;height:20px;border-radius:4px;background:#3c5cec;color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-lbl{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.1em}
+.sec-line{flex:1;height:.5px;background:var(--color-border-tertiary)}
+.card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 18px}
+.ct{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.cs{font-size:10px;color:var(--color-text-secondary);margin-bottom:12px}
+.divider{height:.5px;background:var(--color-border-tertiary);margin:12px 0}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.g2b{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.kpi{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;border-top:2.5px solid transparent}
+.kpi.kb{border-top-color:#3c5cec}.kpi.kg{border-top-color:#1d9e75}.kpi.ka{border-top-color:#ef9f27}.kpi.kr{border-top-color:#e24b4a}.kpi.kp{border-top-color:#7f77dd}
+.ki{font-size:17px;margin-bottom:10px}
+.kv{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.kl{font-size:11px;color:var(--color-text-secondary);margin-top:4px}
+.ktag{font-size:10px;margin-top:8px;display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:4px;font-weight:500}
+.tag-up{background:#e1f5ee;color:#085041}.tag-dn{background:#fcebeb;color:#791f1f}.tag-inf{background:#e6f1fb;color:#0c447c}.tag-amb{background:#faeeda;color:#633806}.tag-pur{background:#eeedfe;color:#3c3489}
+.type-toggle{display:flex;gap:6px}
+.tt{font-size:11px;padding:4px 12px;border-radius:20px;border:.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;font-weight:500}
+.tt.on{background:#3c5cec;color:#fff;border-color:#3c5cec}
+.acct-tbl{width:100%;border-collapse:collapse}
+.acct-tbl th{font-size:10px;color:var(--color-text-secondary);text-align:left;padding:0 8px 9px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;border-bottom:.5px solid var(--color-border-tertiary);white-space:nowrap}
+.acct-tbl td{font-size:11px;padding:9px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:middle;white-space:nowrap;color:var(--color-text-primary)}
+.acct-tbl tr:last-child td{border-bottom:none}
+.acct-tbl tr:hover td{background:var(--color-background-secondary)}
+.mini-bar-wrap{width:48px;height:4px;background:var(--color-background-secondary);border-radius:2px;overflow:hidden;display:inline-block;vertical-align:middle}
+.mini-bar{height:100%;border-radius:2px}
+.reg-badge{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500;white-space:nowrap}
+.reg-riyadh{background:#e6f1fb;color:#0c447c}.reg-jeddah{background:#e1f5ee;color:#085041}.reg-dammam{background:#faeeda;color:#633806}.reg-makkah{background:#eeedfe;color:#3c3489}.reg-madinah{background:#fcebeb;color:#791f1f}
+.pl-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.pl-row:last-child{border-bottom:none}
+.pl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pl-name{font-size:11px;color:var(--color-text-primary);flex:1}
+.pl-bw{width:60px;height:4px;background:var(--color-background-secondary);border-radius:2px;overflow:hidden}
+.pl-bf{height:100%;border-radius:2px}
+.pl-n{font-size:12px;font-weight:500;color:var(--color-text-primary);width:20px;text-align:right}
+.pl-s{font-size:10px;color:var(--color-text-secondary);width:82px;text-align:right}
+.sla-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sla-lbl{font-size:11px;width:70px;flex-shrink:0}
+.sla-trk{flex:1;height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.sla-fil{height:100%;border-radius:3px}
+.sla-n{font-size:11px;font-weight:500;color:var(--color-text-primary);width:20px;text-align:right}
+.sla-p{font-size:10px;color:var(--color-text-secondary);width:26px;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.leg{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)}
+.ld{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.sp{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.sp-lead{background:#e6f1fb;color:#0c447c}.sp-won{background:#e1f5ee;color:#085041}.sp-lost{background:#fcebeb;color:#791f1f}.sp-neg{background:#faeeda;color:#633806}.sp-pend{background:#eeedfe;color:#3c3489}
+.type-badge{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:500}
+.tb-new{background:#e6f1fb;color:#0c447c}.tb-ren{background:#eeedfe;color:#3c3489}
+.timer{font-size:10px;padding:2px 7px;border-radius:4px;display:inline-flex;align-items:center;gap:3px;font-weight:500}
+.t-ok{background:#e1f5ee;color:#085041}.t-w{background:#faeeda;color:#633806}.t-br{background:#fcebeb;color:#791f1f}
+.f-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fb{font-size:11px;padding:4px 10px;border-radius:20px;border:.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:all .12s;display:flex;align-items:center;gap:4px}
+.fb.on{background:#181c2d;color:#fff;border-color:#181c2d}
+.fb:hover:not(.on){background:var(--color-background-secondary);color:var(--color-text-primary)}
+.req-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.req-tbl th{font-size:10px;color:var(--color-text-secondary);text-align:left;padding:0 8px 9px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;border-bottom:.5px solid var(--color-border-tertiary)}
+.req-tbl td{font-size:11px;padding:9px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-primary)}
+.req-tbl tr:last-child td{border-bottom:none}
+.req-tbl tr:hover td{background:var(--color-background-secondary);cursor:pointer}
+.modal-bg{display:none;background:rgba(15,18,35,.55);border-radius:var(--border-radius-lg);padding:32px 24px;margin-top:20px;min-height:420px;align-items:flex-start;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);width:460px;max-width:100%;border:.5px solid var(--color-border-secondary)}
+.mh{background:#181c2d;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;padding:16px 18px;display:flex;align-items:flex-start;justify-content:space-between}
+.m-ref{font-size:10px;color:#7b9bff;font-family:var(--font-mono);margin-bottom:3px}
+.m-cn{font-size:14px;font-weight:500;color:#fff}
+.m-meta{font-size:10px;color:rgba(255,255,255,.42);margin-top:2px}
+.m-cl{background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.7);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.m-cl:hover{background:rgba(255,255,255,.18);color:#fff}
+.mb{padding:16px 18px}
+.m-sec{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px;margin-top:14px}
+.m-sec:first-child{margin-top:0}
+.docs-g{display:flex;flex-wrap:wrap;gap:7px}
+.doc-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:7px 11px;display:flex;align-items:center;gap:7px;font-size:11px;color:var(--color-text-primary);border:.5px solid var(--color-border-tertiary);cursor:pointer}
+.doc-item:hover{border-color:#3c5cec;color:#3c5cec;background:#e6f1fb}
+.ben-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:.5px solid var(--color-border-tertiary);font-size:11px}
+.ben-row:last-child{border-bottom:none}
+.ben-k{color:var(--color-text-secondary)}.ben-v{font-weight:500;color:var(--color-text-primary)}
+.m-sla{border-radius:var(--border-radius-md);padding:9px 12px;font-size:11px;font-weight:500;display:flex;align-items:center;gap:8px;margin-bottom:0}
+.m-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:14px;border-top:.5px solid var(--color-border-tertiary);margin-top:14px}
+.ma{padding:9px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);font-size:11px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:transparent;color:var(--color-text-primary);transition:all .13s}
+.ma-up{background:#3c5cec;color:#fff;border-color:#3c5cec;grid-column:1/-1}
+.ma-up:hover{background:#2a48d4}
+.ma-won:hover{background:#e1f5ee;color:#085041;border-color:#1d9e75}
+.ma-ld:hover{background:#e6f1fb;color:#0c447c;border-color:#378add}
+.ma-neg:hover{background:#faeeda;color:#633806;border-color:#ef9f27}
+.ma-pen:hover{background:#eeedfe;color:#3c3489;border-color:#7f77dd}
+.ma-lst:hover{background:#fcebeb;color:#791f1f;border-color:#e24b4a}
+</style>
+
+<div style="background:var(--color-background-tertiary);min-height:100vh">
+
+<div class="topbar">
+  <div class="t-left">
+    <div class="t-logo">تأمين لينك</div>
+    <div>
+      <div class="t-title">Chief of medical — portfolio overview</div>
+      <div class="t-sub">Bupa Arabia · All accounts · May 2026</div>
+    </div>
+  </div>
+  <div class="t-right">
+    <div class="t-sync"><div class="t-dot"></div>Live · May 10, 2026 — 09:14</div>
+    <div class="t-av">CM</div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ① OVERVIEW -->
+<div class="sec-hd"><div class="sec-num">1</div><div class="sec-lbl">Portfolio overview</div><div class="sec-line"></div></div>
+<div class="g4" style="margin-bottom:10px">
+  <div class="kpi kb"><div class="ki" style="color:#3c5cec"><i class="ti ti-file-description" aria-hidden="true"></i></div><div class="kv">142</div><div class="kl">Total requests</div><div class="ktag tag-inf">+14 this month</div></div>
+  <div class="kpi kb"><div class="ki" style="color:#3c5cec"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div><div class="kv">SAR 8.6M</div><div class="kl">Total premium value</div><div class="ktag tag-up">↑ 9.3% vs last month</div></div>
+  <div class="kpi kg"><div class="ki" style="color:#1d9e75"><i class="ti ti-trophy" aria-hidden="true"></i></div><div class="kv">54</div><div class="kl">Won</div><div class="ktag tag-up">SAR 3.24M · 38%</div></div>
+  <div class="kpi kr"><div class="ki" style="color:#e24b4a"><i class="ti ti-circle-x" aria-hidden="true"></i></div><div class="kv">21</div><div class="kl">Lost this month</div><div class="ktag tag-dn">SAR 980K lost</div></div>
+</div>
+<div class="g4" style="margin-bottom:20px">
+  <div class="kpi kr"><div class="ki" style="color:#e24b4a"><i class="ti ti-alarm" aria-hidden="true"></i></div><div class="kv">18</div><div class="kl">SLA breached — past 72h</div><div class="ktag tag-dn">Act immediately</div></div>
+  <div class="kpi ka"><div class="ki" style="color:#ef9f27"><i class="ti ti-clock" aria-hidden="true"></i></div><div class="kv">37</div><div class="kl">Awaiting quotation</div><div class="ktag tag-amb">Upload required</div></div>
+  <div class="kpi kp"><div class="ki" style="color:#7f77dd"><i class="ti ti-arrows-exchange" aria-hidden="true"></i></div><div class="kv">24</div><div class="kl">Under negotiate</div><div class="ktag tag-pur">SAR 1.76M active</div></div>
+  <div class="kpi ka"><div class="ki" style="color:#ef9f27"><i class="ti ti-user-pause" aria-hidden="true"></i></div><div class="kv">15</div><div class="kl">Pending client</div><div class="ktag tag-amb">SAR 845K held</div></div>
+</div>
+
+<!-- ② ACCOUNT METRICS -->
+<div class="sec-hd"><div class="sec-num">2</div><div class="sec-lbl">Insurer account metrics</div><div class="sec-line"></div></div>
+
+<div class="card" style="margin-bottom:20px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div>
+      <div class="ct">Account performance breakdown</div>
+      <div class="cs" style="margin-bottom:0">All insurer accounts — requests, premium, win rate, SLA &amp; region</div>
+    </div>
+    <div class="type-toggle">
+      <button class="tt on" onclick="switchAcct('all',this)">All</button>
+      <button class="tt" onclick="switchAcct('New',this)">New business</button>
+      <button class="tt" onclick="switchAcct('Renewal',this)">Renewal</button>
+    </div>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="acct-tbl">
+      <thead>
+        <tr>
+          <th style="min-width:140px">Account</th>
+          <th style="min-width:70px">Type</th>
+          <th style="min-width:80px">Region</th>
+          <th style="min-width:60px;text-align:right">Requests</th>
+          <th style="min-width:100px;text-align:right">Premium (SAR)</th>
+          <th style="min-width:45px;text-align:right">Won</th>
+          <th style="min-width:45px;text-align:right">Lost</th>
+          <th style="min-width:80px;text-align:right">Win rate</th>
+          <th style="min-width:75px;text-align:right">SLA score</th>
+          <th style="min-width:85px;text-align:right">Avg response</th>
+        </tr>
+      </thead>
+      <tbody id="acctBody"></tbody>
+    </table>
+  </div>
+  <div class="divider"></div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px">
+      <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Best win rate</div>
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Sara Al-Otaibi</div>
+      <div style="font-size:11px;color:#1d9e75;font-weight:500">72% · Riyadh</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px">
+      <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Highest premium</div>
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Omar Al-Rashid</div>
+      <div style="font-size:11px;color:#3c5cec;font-weight:500">SAR 2.4M · Jeddah</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px">
+      <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Best SLA compliance</div>
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Nora Al-Ghamdi</div>
+      <div style="font-size:11px;color:#1d9e75;font-weight:500">96% · Riyadh</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px">
+      <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Needs attention</div>
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Khalid Al-Dossari</div>
+      <div style="font-size:11px;color:#e24b4a;font-weight:500">4 SLA breaches · Dammam</div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ PIPELINE & SLA -->
+<div class="sec-hd"><div class="sec-num">3</div><div class="sec-lbl">Pipeline status &amp; SLA</div><div class="sec-line"></div></div>
+<div class="g2b" style="margin-bottom:20px">
+  <div class="card">
+    <div class="ct">Requests by status</div>
+    <div class="cs">Account count · SAR value</div>
+    <div class="pl-row"><div class="pl-dot" style="background:#378add"></div><div class="pl-name">Lead <span style="font-size:10px;color:var(--color-text-secondary)">(new requests)</span></div><div class="pl-bw"><div class="pl-bf" style="width:52%;background:#378add"></div></div><div class="pl-n">28</div><div class="pl-s">SAR 1,820,000</div></div>
+    <div class="pl-row"><div class="pl-dot" style="background:#7f77dd"></div><div class="pl-name">Pending client</div><div class="pl-bw"><div class="pl-bf" style="width:28%;background:#7f77dd"></div></div><div class="pl-n">15</div><div class="pl-s">SAR 845,500</div></div>
+    <div class="pl-row"><div class="pl-dot" style="background:#ef9f27"></div><div class="pl-name">Negotiate</div><div class="pl-bw"><div class="pl-bf" style="width:44%;background:#ef9f27"></div></div><div class="pl-n">24</div><div class="pl-s">SAR 1,760,000</div></div>
+    <div class="pl-row"><div class="pl-dot" style="background:#1d9e75"></div><div class="pl-name">Won</div><div class="pl-bw"><div class="pl-bf" style="width:100%;background:#1d9e75"></div></div><div class="pl-n">54</div><div class="pl-s">SAR 3,240,000</div></div>
+    <div class="pl-row"><div class="pl-dot" style="background:#e24b4a"></div><div class="pl-name">Lost</div><div class="pl-bw"><div class="pl-bf" style="width:39%;background:#e24b4a"></div></div><div class="pl-n">21</div><div class="pl-s">SAR 980,000</div></div>
+    <div class="divider"></div>
+    <div class="ct" style="margin-bottom:2px">Monthly trend</div>
+    <div class="cs">Requests received vs status mix · Jan – May 2026</div>
+    <div style="position:relative;width:100%;height:155px">
+      <canvas id="trendChart" role="img" aria-label="Stacked bar and line chart showing monthly requests and status mix January to May 2026."></canvas>
+    </div>
+    <div class="legend">
+      <div class="leg"><div class="ld" style="background:#378add;border-radius:50%"></div>Received</div>
+      <div class="leg"><div class="ld" style="background:#1d9e75"></div>Won</div>
+      <div class="leg"><div class="ld" style="background:#ef9f27"></div>Negotiate</div>
+      <div class="leg"><div class="ld" style="background:#7f77dd"></div>Pending</div>
+      <div class="leg"><div class="ld" style="background:#185fa5"></div>Lead</div>
+      <div class="leg"><div class="ld" style="background:#e24b4a"></div>Lost</div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card">
+      <div class="ct">Quotation SLA — response time</div>
+      <div class="cs">72-hour window compliance</div>
+      <div class="sla-row"><div class="sla-lbl" style="color:#1d9e75">Within 24h</div><div class="sla-trk"><div class="sla-fil" style="width:49%;background:#1d9e75"></div></div><div class="sla-n">70</div><div class="sla-p">49%</div></div>
+      <div class="sla-row"><div class="sla-lbl" style="color:#378add">24 – 48h</div><div class="sla-trk"><div class="sla-fil" style="width:27%;background:#378add"></div></div><div class="sla-n">38</div><div class="sla-p">27%</div></div>
+      <div class="sla-row"><div class="sla-lbl" style="color:#ef9f27">48 – 72h</div><div class="sla-trk"><div class="sla-fil" style="width:11%;background:#ef9f27"></div></div><div class="sla-n">16</div><div class="sla-p">11%</div></div>
+      <div class="sla-row" style="margin-bottom:0"><div class="sla-lbl" style="color:#e24b4a">Past 72h</div><div class="sla-trk"><div class="sla-fil" style="width:13%;background:#e24b4a"></div></div><div class="sla-n">18</div><div class="sla-p">13%</div></div>
+    </div>
+    <div class="card">
+      <div class="ct">New business vs renewal</div>
+      <div class="cs">Volume, premium &amp; win rate by type</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px">
+          <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;display:flex;align-items:center;gap:4px"><i class="ti ti-sparkles" style="font-size:12px;color:#378add" aria-hidden="true"></i>New biz</div>
+          <div style="font-size:18px;font-weight:500;color:var(--color-text-primary)">74</div>
+          <div style="font-size:11px;color:#378add;font-weight:500;margin-top:1px">SAR 4.5M</div>
+          <div style="margin-top:5px;height:3px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden"><div style="width:41%;height:100%;background:#378add;border-radius:2px"></div></div>
+          <div style="font-size:10px;color:var(--color-text-secondary);margin-top:3px">41% win rate</div>
+        </div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px">
+          <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;display:flex;align-items:center;gap:4px"><i class="ti ti-refresh" style="font-size:12px;color:#7f77dd" aria-hidden="true"></i>Renewal</div>
+          <div style="font-size:18px;font-weight:500;color:var(--color-text-primary)">68</div>
+          <div style="font-size:11px;color:#7f77dd;font-weight:500;margin-top:1px">SAR 4.1M</div>
+          <div style="margin-top:5px;height:3px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden"><div style="width:68%;height:100%;background:#7f77dd;border-radius:2px"></div></div>
+          <div style="font-size:10px;color:var(--color-text-secondary);margin-top:3px">68% win rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ④ REQUEST DETAILS -->
+<div class="sec-hd"><div class="sec-num">4</div><div class="sec-lbl">Request details</div><div class="sec-line"></div></div>
+<div class="card">
+  <div class="ct" style="margin-bottom:2px">All incoming requests</div>
+  <div class="cs">Click any row to view slip, flip &amp; take action</div>
+  <div class="f-bar">
+    <button class="fb on" onclick="ft('all',this)">All</button>
+    <button class="fb" onclick="ft('Lead',this)">Lead</button>
+    <button class="fb" onclick="ft('Pending Client',this)">Pending client</button>
+    <button class="fb" onclick="ft('Negotiate',this)">Negotiate</button>
+    <button class="fb" onclick="ft('Won',this)">Won</button>
+    <button class="fb" onclick="ft('Lost',this)">Lost</button>
+    <button class="fb" onclick="ft('late',this)"><i class="ti ti-alarm" aria-hidden="true"></i> Past 72h</button>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="req-tbl">
+      <thead>
+        <tr>
+          <th style="width:140px">Company</th>
+          <th style="width:60px">Type</th>
+          <th style="width:88px">Premium (SAR)</th>
+          <th style="width:80px">Requested</th>
+          <th style="width:110px">Waiting since</th>
+          <th style="width:100px">Status</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <div class="mh">
+      <div>
+        <div class="m-ref" id="m-ref"></div>
+        <div class="m-cn" id="m-corp"></div>
+        <div class="m-meta" id="m-meta"></div>
+      </div>
+      <button class="m-cl" onclick="closeModal()" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="mb">
+      <div id="m-sla-bar"></div>
+      <div class="m-sec">Documents attached by corporate</div>
+      <div class="docs-g" id="m-docs"></div>
+      <div class="m-sec">Requested benefits</div>
+      <div id="m-ben"></div>
+      <div class="m-acts">
+        <button class="ma ma-up" onclick="closeModal()"><i class="ti ti-upload" aria-hidden="true"></i> Upload quotation &amp; providers list</button>
+        <button class="ma ma-won" onclick="closeModal()"><i class="ti ti-trophy" aria-hidden="true"></i> Mark as won</button>
+        <button class="ma ma-ld" onclick="closeModal()"><i class="ti ti-bookmark" aria-hidden="true"></i> Keep as lead</button>
+        <button class="ma ma-neg" onclick="closeModal()"><i class="ti ti-arrows-exchange" aria-hidden="true"></i> Negotiate</button>
+        <button class="ma ma-pen" onclick="closeModal()"><i class="ti ti-user-pause" aria-hidden="true"></i> Pending client</button>
+        <button class="ma ma-lst" onclick="closeModal()"><i class="ti ti-circle-x" aria-hidden="true"></i> Mark as lost</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const accts=[
+  {name:'Sara Al-Otaibi',  type:'New',    region:'Riyadh',  requests:38,premium:'2,100,000',won:27,lost:4,winrate:71,sla:94,avg:'28h'},
+  {name:'Omar Al-Rashid',  type:'Renewal',region:'Jeddah',  requests:34,premium:'2,400,000',won:21,lost:5,winrate:62,sla:88,avg:'34h'},
+  {name:'Nora Al-Ghamdi',  type:'New',    region:'Riyadh',  requests:29,premium:'1,650,000',won:18,lost:3,winrate:62,sla:96,avg:'22h'},
+  {name:'Faisal Al-Qahtani',type:'Renewal',region:'Dammam', requests:26,premium:'1,820,000',won:14,lost:5,winrate:54,sla:81,avg:'41h'},
+  {name:'Reem Al-Dossari', type:'New',    region:'Makkah',  requests:22,premium:'980,000',  won:11,lost:4,winrate:50,sla:86,avg:'38h'},
+  {name:'Khalid Al-Dossari',type:'Renewal',region:'Dammam', requests:18,premium:'800,000',  won:8, lost:6,winrate:44,sla:72,avg:'58h'},
+  {name:'Lina Al-Zahrani', type:'New',    region:'Madinah', requests:15,premium:'650,000',  won:7, lost:3,winrate:47,sla:83,avg:'44h'},
+];
+
+const regionColors={Riyadh:'reg-riyadh',Jeddah:'reg-jeddah',Dammam:'reg-dammam',Makkah:'reg-makkah',Madinah:'reg-madinah'};
+
+function renderAccts(data){
+  document.getElementById('acctBody').innerHTML=data.map(a=>{
+    const wr=a.winrate;
+    const wc=wr>=65?'#1d9e75':wr>=50?'#ef9f27':'#e24b4a';
+    const sc=a.sla>=90?'#1d9e75':a.sla>=80?'#ef9f27':'#e24b4a';
+    const tb=a.type==='New'?'tb-new':'tb-ren';
+    const rc=regionColors[a.region]||'reg-riyadh';
+    const initials=a.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+    const bgc=a.type==='New'?'#e6f1fb':'#eeedfe';
+    const tc2=a.type==='New'?'#0c447c':'#3c3489';
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;border-radius:50%;background:${bgc};color:${tc2};font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">${initials}</div><span style="font-weight:500">${a.name}</span></div></td>
+      <td><span class="type-badge ${tb}">${a.type}</span></td>
+      <td><span class="reg-badge ${rc}">${a.region}</span></td>
+      <td style="text-align:right;font-weight:500">${a.requests}</td>
+      <td style="text-align:right;font-weight:500;color:#3c5cec">${a.premium}</td>
+      <td style="text-align:right;color:#1d9e75;font-weight:500">${a.won}</td>
+      <td style="text-align:right;color:#e24b4a;font-weight:500">${a.lost}</td>
+      <td style="text-align:right"><span style="font-weight:500;color:${wc}">${wr}%</span><span style="display:inline-block;vertical-align:middle;margin-left:5px"><div class="mini-bar-wrap"><div class="mini-bar" style="width:${wr}%;background:${wc}"></div></div></span></td>
+      <td style="text-align:right"><span style="font-weight:500;color:${sc}">${a.sla}%</span></td>
+      <td style="text-align:right;color:var(--color-text-secondary)">${a.avg}</td>
+    </tr>`;
+  }).join('');
+}
+
+function switchAcct(type,btn){
+  document.querySelectorAll('.tt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const d=type==='all'?accts:accts.filter(a=>a.type===type);
+  renderAccts(d);
+}
+renderAccts(accts);
+
+const rows=[
+  {corp:'Al Rajhi Bank',     type:'New',    sar:'482,000',   date:'May 9, 09:14', hrs:18,  status:'Lead',          docs:3},
+  {corp:'Saudi Aramco',      type:'Renewal',sar:'1,240,000', date:'May 8, 14:30', hrs:92,  status:'Pending Client',docs:5,late:true},
+  {corp:'SABIC Group',       type:'Renewal',sar:'760,000',   date:'May 7, 11:00', hrs:24,  status:'Won',           docs:4},
+  {corp:'STC Telecom',       type:'New',    sar:'330,500',   date:'May 6, 16:45', hrs:78,  status:'Lost',          docs:3,late:true},
+  {corp:'NCB Capital',       type:'New',    sar:'915,000',   date:'May 5, 10:20', hrs:14,  status:'Won',           docs:4},
+  {corp:'Almajdouie',        type:'Renewal',sar:'218,000',   date:'May 4, 08:55', hrs:105, status:'Negotiate',     docs:2,late:true},
+  {corp:'Abdul Latif Jameel',type:'New',    sar:'540,000',   date:'May 3, 13:10', hrs:36,  status:'Pending Client',docs:4},
+  {corp:'Saudi Airlines',    type:'Renewal',sar:'2,100,000', date:'May 2, 09:00', hrs:88,  status:'Negotiate',     docs:6,late:true},
+  {corp:'Maaden',            type:'New',    sar:'670,000',   date:'May 1, 15:30', hrs:20,  status:'Lead',          docs:3},
+  {corp:'Saudi Electricity', type:'Renewal',sar:'390,000',   date:'Apr 30, 11:45',hrs:48,  status:'Pending Client',docs:3},
+];
+
+const details={
+  'Saudi Aramco':{docs:['Employee census','Previous policy','Loss ratio','Medical history','HR letter'],benefits:[['Coverage','Class A — VIP'],['Dental','SAR 5,000'],['Optical','SAR 2,500'],['Maternity','SAR 30,000'],['Overseas','Included']]},
+  'Saudi Airlines':{docs:['Employee census','Previous policy','Claims history','Loss ratio','HR letter','Group structure'],benefits:[['Coverage','Class A'],['Dental','SAR 8,000'],['Optical','SAR 3,000'],['Aviation clause','Yes']]},
+  'default':{docs:['Employee census','Previous policy','Loss ratio report'],benefits:[['Coverage','Class B'],['Dental','Included'],['Optical','SAR 1,000'],['Maternity','SAR 15,000'],['Chronic illness','Covered']]},
+};
+
+const sCfg={'Lead':{cls:'sp-lead',label:'Lead'},'Pending Client':{cls:'sp-pend',label:'Pending client'},'Negotiate':{cls:'sp-neg',label:'Negotiate'},'Won':{cls:'sp-won',label:'Won'},'Lost':{cls:'sp-lost',label:'Lost'}};
+
+function waitingSince(hrs,late){
+  if(late) return `<span class="timer t-br"><i class="ti ti-alarm" style="font-size:10px" aria-hidden="true"></i> ${hrs}h ago</span>`;
+  if(hrs>=48) return `<span class="timer t-w"><i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> ${hrs}h ago</span>`;
+  return `<span class="timer t-ok"><i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> ${hrs}h ago</span>`;
+}
+
+function render(data){
+  document.getElementById('tbody').innerHTML=data.map(r=>{
+    const s=sCfg[r.status]||sCfg['Lead'];
+    const tb=r.type==='New'?'tb-new':'tb-ren';
+    return `<tr onclick="openModal('${r.corp}')">
+      <td style="font-weight:500">${r.corp}</td>
+      <td><span class="type-badge ${tb}">${r.type}</span></td>
+      <td style="font-weight:500;color:#3c5cec">${r.sar}</td>
+      <td style="color:var(--color-text-secondary)">${r.date}</td>
+      <td>${waitingSince(r.hrs,r.late)}</td>
+      <td><span class="sp ${s.cls}">${s.label}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function ft(type,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const d=type==='all'?rows:type==='late'?rows.filter(r=>r.late):rows.filter(r=>r.status===type);
+  render(d);
+}
+
+function openModal(corp){
+  const r=rows.find(x=>x.corp===corp);
+  const d=details[corp]||details['default'];
+  document.getElementById('m-ref').textContent=r.type+' business request';
+  document.getElementById('m-corp').textContent=r.corp;
+  document.getElementById('m-meta').textContent=`SAR ${r.sar} est. premium · requested ${r.date}`;
+  const sc=r.late?'#fcebeb':r.hrs>=48?'#faeeda':'#e1f5ee';
+  const tc=r.late?'#791f1f':r.hrs>=48?'#633806':'#085041';
+  const msg=r.late?`Waiting ${r.hrs}h — SLA breached by ${r.hrs-72}h. Upload now.`:r.hrs>=48?`Waiting ${r.hrs}h — ${72-r.hrs}h left in window.`:`Waiting ${r.hrs}h — ${72-r.hrs}h remaining.`;
+  document.getElementById('m-sla-bar').innerHTML=`<div class="m-sla" style="background:${sc};color:${tc};margin-bottom:14px"><i class="ti ti-${r.late?'alarm':r.hrs>=48?'clock':'circle-check'}" aria-hidden="true"></i>${msg}</div>`;
+  document.getElementById('m-docs').innerHTML=d.docs.map(doc=>`<div class="doc-item"><i class="ti ti-file-text" aria-hidden="true"></i>${doc}</div>`).join('');
+  document.getElementById('m-ben').innerHTML=d.benefits.map(b=>`<div class="ben-row"><span class="ben-k">${b[0]}</span><span class="ben-v">${b[1]}</span></div>`).join('');
+  document.getElementById('modal-bg').classList.add('open');
+  document.getElementById('modal-bg').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+
+render(rows);
+
+new Chart(document.getElementById('trendChart'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May'],datasets:[{type:'line',label:'Received',data:[108,115,122,128,142],borderColor:'#378add',backgroundColor:'rgba(55,138,221,0.06)',tension:0.4,pointBackgroundColor:'#378add',pointRadius:3,borderWidth:2,fill:true,yAxisID:'y2',order:0},{label:'Won',data:[55,62,68,74,54],backgroundColor:'#1d9e75',borderRadius:2,yAxisID:'y1',order:1},{label:'Negotiate',data:[18,20,22,20,24],backgroundColor:'#ef9f27',borderRadius:2,yAxisID:'y1',order:1},{label:'Pending',data:[10,11,10,12,15],backgroundColor:'#7f77dd',borderRadius:2,yAxisID:'y1',order:1},{label:'Lead',data:[14,12,14,14,28],backgroundColor:'#185fa5',borderRadius:2,yAxisID:'y1',order:1},{label:'Lost',data:[11,10,8,8,21],backgroundColor:'#e24b4a',borderRadius:2,yAxisID:'y1',order:1}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:10},color:'#888780'}},y1:{stacked:true,position:'left',grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{size:10},color:'#888780'}},y2:{position:'right',grid:{display:false},ticks:{font:{size:10},color:'#888780'}}}}});
+</script>
